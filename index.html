@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FUEL TECH - Verify Your Email</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #0d1117, #0d1a2b);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #fff;
+}
+
+.wrapper {
+    display: flex;
+    background: rgba(10, 25, 45, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.6);
+    overflow: hidden;
+    max-width: 900px;
+    width: 90%;
+    flex-wrap: wrap;
+}
+
+.container {
+    flex: 1;
+    padding: 50px 40px;
+    text-align: center;
+}
+
+h1 {
+    font-weight: 800;
+    font-size: 28px;
+    margin-bottom: 10px;
+    color: #00bfff;
+}
+
+p {
+    font-weight: 400;
+    font-size: 14px;
+    margin-bottom: 20px;
+    color: #a0bcd4;
+}
+
+.code-inputs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.code-inputs input {
+    width: 40px;
+    height: 50px;
+    text-align: center;
+    font-size: 24px;
+    border-radius: 8px;
+    border: 1px solid #1e3a5f;
+    background: #0d1a2b;
+    color: #fff;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin: 10px;
+    border-radius: 25px;
+    border: none;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    background: linear-gradient(45deg, #00bfff, #0077b6);
+    color: #fff;
+    box-shadow: 0 0 15px #00bfff;
+    transition: all 0.3s ease;
+}
+.resbtn{
+    color: #00bfff;
+    margin: 0 5px;
+;
+}
+
+button:hover {
+    box-shadow: 0 0 25px #00bfff;
+    transform: translateY(-2px);
+}
+
+.logo-container {
+    flex: 1;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.resend{
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+.logo-container img {
+    max-width: 150px;
+    margin-bottom: 20px;
+}
+
+.logo-container p {
+    color: #000;
+    font-size: 16px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.logo-container .illustration {
+    max-width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+}
+
+@media (max-width: 900px) {
+    .wrapper {
+        flex-direction: column;
+    }
+    .logo-container {
+        display: none;
+    }
+}
+
+@media (max-width: 500px) {
+    .container {
+        padding: 30px 20px;
+    }
+    button {
+        font-size: 14px;
+        padding: 10px;
+    }
+    .code-inputs input {
+        width: 35px;
+        height: 45px;
+        font-size: 20px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+    <div class="container">
+        <h1>Verify Your Email</h1>
+        <p>Enter the 6-digit verification code sent to your email.</p>
+
+        <form id="verifyForm">
+            <div class="code-inputs">
+                <input type="text" maxlength="1" required>
+                <input type="text" maxlength="1" required>
+                <input type="text" maxlength="1" required>
+                <input type="text" maxlength="1" required>
+                <input type="text" maxlength="1" required>
+                <input type="text" maxlength="1" required>
+            </div>
+            <button type="submit">Verify Email</button>
+        </form>
+
+       <div class="resend">
+        <p>Didn't receive the code:</p>
+        <a href="#" class="resbtn"> Resend Code</a>
+       </div>
+    </div>
+
+    <div class="logo-container">
+        <img src="./assets/logo_light.svg" alt="FUEL TECH Logo">
+        <p>Secure your account with FUEL TECH. Verify your email to continue enjoying innovative fuel solutions.</p>
+        <img src="./assets/illstu.jpg" 
+             alt="Fuel Tech Illustration" class="illustration">
+    </div>
+</div>
+
+<script>
+const inputs = document.querySelectorAll('.code-inputs input');
+inputs.forEach((input, index) => {
+    input.addEventListener('input', () => {
+        if(input.value.length === 1 && index < inputs.length - 1){
+            inputs[index + 1].focus();
+        }
+    });
+    input.addEventListener('keydown', (e) => {
+        if(e.key === 'Backspace' && input.value === '' && index > 0){
+            inputs[index - 1].focus();
+        }
+    });
+});
+
+</script>
+
+</body>
+</html>
